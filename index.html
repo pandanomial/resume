@@ -397,6 +397,1191 @@
 
 
 
+
+
+<!-- =========================================================
+     FLAGSHIP RESEARCH PROJECT:
+     Large Language Models, Transformer Architecture Engineering,
+     Parameter-Efficient Fine-Tuning, NLP & Neural Machine Translation
+     ========================================================= -->
+
+<div class="item-group">
+
+    <h3>Deep Learning Research, Large Language Models, Transformer Architecture Engineering, Parameter-Efficient Fine-Tuning & Neural Machine Translation</h3>
+
+    <p class="sub-heading">
+        Georgia Institute of Technology — Graduate Deep Learning Research Project
+    </p>
+
+    <p class="sub-heading">
+        Python, PyTorch, Hugging Face Transformers, Hugging Face Datasets,
+        NumPy, CUDA, GPU Computing, Google Colab, NLP, LLMs, PEFT,
+        T5Gemma 2, Transfer Learning, Encoder-Decoder Transformers,
+        Autoregressive Generation, Beam Search, SVD, AdamW,
+        YAML, JSON, Jupyter, Git, GitHub, LaTeX
+    </p>
+
+    <p>
+        Designed and developed a comprehensive deep learning research
+        system for low-resource Ancient Greek-to-English mathematical
+        translation, combining original dataset engineering, large
+        pretrained Transformer adaptation, custom neural network
+        architectures, domain-specific optimization, inference-time
+        decoding algorithms, systematic experimentation, and
+        mathematical model interpretability.
+    </p>
+
+    <!-- =========================================================
+         RESEARCH HIGHLIGHTS
+         ========================================================= -->
+
+    <h4>Research Highlights & Quantitative Achievements</h4>
+
+    <ul>
+
+        <li><strong>Original Published Research Dataset:</strong>
+            Constructed and publicly published an Ancient Greek-English
+            mathematical parallel corpus containing
+            <strong>2,333 aligned translation pairs and 336,493 words</strong>
+            from all 13 books of Euclid's Elements, establishing a
+            specialized research resource for low-resource NLP,
+            computational philology, and mathematical machine translation.
+        </li>
+
+        <li><strong>Large-Scale Transformer Adaptation:</strong>
+            Adapted Google's pretrained T5Gemma 2 encoder-decoder
+            Transformer containing approximately 789 million total
+            parameters, achieving effective domain adaptation while
+            training only <strong>0.38% of model parameters</strong>
+            and preserving approximately 786 million frozen pretrained
+            backbone parameters.
+        </li>
+
+        <li><strong>Held-Out Translation Performance:</strong>
+            Achieved <strong>52.82 BLEU, 71.57 chrF, 50.05 TER,
+            95.73% mathematical terminology coverage, and
+            92.11% mathematical relationship coverage</strong>
+            on a 256-example held-out test set using a custom
+            gated adapter architecture.
+        </li>
+
+        <li><strong>Inference-Time Optimization:</strong>
+            Improved BLEU by approximately <strong>21.0%</strong>
+            and chrF by <strong>23.9%</strong>, while reducing
+            Translation Edit Rate by <strong>18.6%</strong>
+            through balanced adaptive decoding without additional
+            model training or changes to the trained checkpoint.
+        </li>
+
+        <li><strong>Extensive Experimental Research:</strong>
+            Conducted <strong>15 training experiments across six
+            experimental rounds</strong>, investigating neural network
+            architecture, parameter efficiency, mathematical loss
+            sensitivity, optimization, regularization, and
+            generalization.
+        </li>
+
+        <li><strong>Comprehensive Translation Evaluation:</strong>
+            Conducted 18 translation evaluation runs covering
+            <strong>4,114 generated translation predictions</strong>,
+            enabling comparisons across pretrained baselines,
+            adapter architectures, training objectives, decoding
+            configurations, and evaluation splits.
+        </li>
+
+        <li><strong>Optimized Training Configuration:</strong>
+            Identified a gated adapter configuration using
+            mathematical loss weighting and dropout regularization
+            that achieved the lowest recorded validation loss of
+            <strong>0.471536</strong> across all 15 training
+            configurations.
+        </li>
+
+        <li><strong>Large-Scale Model Interpretability:</strong>
+            Analyzed <strong>92,160 learned gate values,
+            180 trained adapter layers, and 34,560 singular values</strong>
+            to investigate feature-wise modulation, parameter behavior,
+            effective dimensionality, and internal adaptation mechanisms.
+        </li>
+
+    </ul>
+
+    <!-- =========================================================
+         ORIGINAL DATASET & NLP ENGINEERING
+         ========================================================= -->
+
+    <h4>Original Research Dataset, NLP & Data Engineering</h4>
+
+    <ul>
+
+        <li><strong>Independent Research Problem Formulation:</strong>
+            Identified the scarcity of aligned Ancient Greek-English
+            mathematical corpora as a fundamental obstacle to
+            domain-specific machine translation, connecting
+            computational linguistics, historical mathematics,
+            Classical Studies, and modern deep learning research.
+        </li>
+
+        <li><strong>Original Parallel Corpus Construction:</strong>
+            Transformed 504 original bilingual source passages into
+            2,333 aligned Greek-English translation pairs, comprising
+            151,008 Ancient Greek words and 185,485 English words,
+            while preserving mathematical definitions, geometric
+            constructions, propositions, proofs, and logical relationships.
+        </li>
+
+        <li><strong>Structured LaTeX Data Extraction:</strong>
+            Developed specialized data-processing workflows for
+            extracting bilingual mathematical text from structured
+            LaTeX source documents, resolving formatting commands,
+            language-specific encoding, mathematical notation,
+            and document organization.
+        </li>
+
+        <li><strong>Ancient Greek Unicode Conversion:</strong>
+            Developed and validated Ancient Greek LaTeX-to-Unicode
+            conversion procedures, successfully converting
+            <strong>2,377 out of 2,377 Greek text candidates</strong>
+            into machine-readable Unicode representations suitable
+            for modern NLP tokenizers.
+        </li>
+
+        <li><strong>Language-Specific Text Normalization:</strong>
+            Implemented text cleaning, Greek character normalization,
+            whitespace processing, residual LaTeX removal, and
+            mathematical symbol preservation to improve corpus
+            consistency while retaining historically and
+            mathematically meaningful linguistic information.
+        </li>
+
+        <li><strong>Bilingual Text Alignment & Segmentation:</strong>
+            Developed paragraph-level segmentation and alignment
+            procedures to construct supervised source-target
+            translation examples while preserving original passage
+            identifiers and mathematical context.
+        </li>
+
+        <li><strong>Structured Dataset Representation:</strong>
+            Organized bilingual examples into machine-readable
+            JSONL records with Greek source text, English reference
+            translations, and passage identifiers, supporting
+            reproducible preprocessing, training, evaluation,
+            and qualitative error analysis.
+        </li>
+
+        <li><strong>Data Leakage Prevention:</strong>
+            Engineered passage-grouped dataset partitioning to
+            prevent related mathematical passages from appearing
+            across training, validation, and test splits;
+            implemented automated checks for cross-split passage,
+            identifier, and exact-text overlap.
+        </li>
+
+        <li><strong>Dataset Distribution Management:</strong>
+            Created training, validation, and held-out test splits
+            containing 1,859, 218, and 256 examples, respectively,
+            while ensuring representation from all 13 books of
+            Euclid's Elements in every split.
+        </li>
+
+        <li><strong>Corpus Statistical Analysis:</strong>
+            Analyzed source and target word distributions,
+            passage lengths, translation expansion ratios,
+            per-book representation, and source-target length
+            correlations to characterize corpus structure
+            and inform sequence modeling decisions.
+        </li>
+
+        <li><strong>Mathematical Language Processing:</strong>
+            Preserved domain-specific terminology, geometric
+            labels, numerical relationships, proportional
+            statements, mathematical constructions, and proof
+            structure throughout preprocessing and evaluation.
+        </li>
+
+        <li><strong>Research Data Governance & Publication:</strong>
+            Obtained permission from the original translator
+            Richard Fitzpatrick to use and publish the processed
+            bilingual corpus; prepared dataset documentation,
+            source attribution, structured dataset splits, and
+            publicly accessible research resources on Hugging Face.
+        </li>
+
+        <li><strong>Public Dataset Resource:</strong>
+            Published the
+            <a href="https://huggingface.co/datasets/Stephmscs/euclid-elements-grc-en"
+               target="_blank" rel="noopener noreferrer">
+               Euclid's Elements Ancient Greek-English Parallel Corpus
+            </a>,
+            supporting future research in low-resource machine
+            translation, computational philology, mathematical
+            language processing, and specialized AI systems.
+        </li>
+
+    </ul>
+
+    <!-- =========================================================
+         TRANSFORMER ARCHITECTURE & CUSTOM PEFT
+         ========================================================= -->
+
+    <h4>Large Language Models, Transformer Architecture & Custom PEFT</h4>
+
+    <ul>
+
+        <li><strong>Pretrained Model Selection & Evaluation:</strong>
+            Investigated pretrained multilingual Transformer
+            architectures for low-resource Ancient Greek translation,
+            evaluating architectural suitability, tokenizer
+            compatibility, model capacity, pretrained linguistic
+            representations, and available computational resources.
+        </li>
+
+        <li><strong>Encoder-Decoder Transformer Adaptation:</strong>
+            Adapted Google's pretrained T5Gemma 2 architecture,
+            leveraging bidirectional source encoding and
+            autoregressive target generation for specialized
+            sequence-to-sequence mathematical translation.
+        </li>
+
+        <li><strong>Large Pretrained Backbone Integration:</strong>
+            Integrated pretrained T5Gemma 2 weights and Hugging Face
+            Transformer implementations with custom PyTorch neural
+            network modules, preserving existing model functionality
+            while extending the architecture for task-specific
+            parameter-efficient adaptation.
+        </li>
+
+        <li><strong>Custom Residual Bottleneck Adapters:</strong>
+            Designed and implemented trainable residual adapter
+            architectures using down-projection, nonlinear GELU
+            activation, up-projection, dropout, and residual
+            connections to learn mathematical translation
+            transformations within pretrained representations.
+        </li>
+
+        <li><strong>Neural Network Dimensionality Engineering:</strong>
+            Developed bottleneck transformations that compress
+            640-dimensional hidden representations into configurable
+            64- or 32-dimensional latent feature spaces before
+            projecting them back to the original hidden dimension,
+            enabling compact task-specific adaptation.
+        </li>
+
+        <li><strong>Custom Learnable Gated Adapters:</strong>
+            Extended standard residual adapters with trainable
+            feature-wise sigmoid gates, implementing independently
+            learned modulation coefficients across all 640 hidden
+            features to control the contribution of adapter
+            transformations.
+        </li>
+
+        <li><strong>Feature-Wise Residual Modulation:</strong>
+            Implemented element-wise scaling of adapter outputs
+            using learned gate vectors, enabling systematic
+            investigation of feature-specific transformation strength
+            and gated residual parameterizations.
+        </li>
+
+        <li><strong>Identity-Preserving Initialization:</strong>
+            Initialized adapter up-projection weights and biases
+            to zero and gate logits to zero, ensuring that
+            newly inserted adapters initially preserve the
+            pretrained model's hidden representations while
+            remaining trainable through backpropagation.
+        </li>
+
+        <li><strong>Custom Transformer Layer Wrapping:</strong>
+            Engineered modular Transformer layer wrappers to
+            integrate trainable adapters after pretrained
+            Transformer blocks without requiring full backbone
+            retraining or replacement of the original
+            Transformer architecture.
+        </li>
+
+        <li><strong>Full Encoder-Decoder Adapter Integration:</strong>
+            Inserted custom adapter modules across
+            <strong>18 encoder and 18 decoder Transformer layers</strong>,
+            enabling task-specific adaptation throughout both
+            source representation learning and target-language
+            generation.
+        </li>
+
+        <li><strong>Model Interface Compatibility:</strong>
+            Preserved hidden-state shapes, forward-pass interfaces,
+            model arguments, attention-related outputs, device
+            compatibility, and numerical data types during custom
+            Transformer architecture integration.
+        </li>
+
+        <li><strong>Selective Parameter Freezing:</strong>
+            Implemented explicit backbone freezing and trainable
+            parameter filtering, ensuring optimizer updates are
+            restricted to custom translation adapters while
+            approximately 786 million pretrained parameters
+            remain unchanged.
+        </li>
+
+        <li><strong>Gradient Flow & Trainability Verification:</strong>
+            Developed tests for residual identity behavior,
+            trainable parameter selection, adapter output shapes,
+            and gradient propagation through projection and
+            gating parameters, validating custom architecture
+            integration before full model training.
+        </li>
+
+        <li><strong>Modular Architecture Engineering:</strong>
+            Developed reusable adapter components supporting
+            configurable bottleneck dimensions, dropout rates,
+            standard and gated architectures, and selective
+            encoder-decoder integration for controlled
+            experimental comparisons.
+        </li>
+
+        <li><strong>Custom PEFT Beyond Conventional LoRA:</strong>
+            Implemented an alternative parameter-efficient
+            fine-tuning strategy based on nonlinear residual
+            bottleneck transformations and learned feature-wise
+            gates, rather than relying exclusively on existing
+            low-rank adaptation libraries.
+        </li>
+
+        <li><strong>Parameter Efficiency Benchmarking:</strong>
+            Quantified trainable parameter counts across
+            standard residual adapters with 2,974,464 parameters,
+            gated adapters with 2,997,504 parameters, and compact
+            gated adapters with 1,521,792 parameters.
+        </li>
+
+        <li><strong>Compact Neural Network Adaptation:</strong>
+            Investigated bottleneck capacity reduction, decreasing
+            trainable parameters by approximately
+            <strong>49.2%</strong> with compact gated adapters
+            and reducing the trainable fraction of the complete
+            model to approximately <strong>0.1932%</strong>,
+            while analyzing the associated validation-performance
+            trade-offs.
+        </li>
+
+    </ul>
+
+    <!-- =========================================================
+         MATHEMATICAL LOSS & DOMAIN-SPECIFIC LEARNING
+         ========================================================= -->
+
+    <h4>Custom Loss Functions & Domain-Specific Deep Learning</h4>
+
+    <ul>
+
+        <li><strong>Domain-Specific Objective Function Design:</strong>
+            Developed a mathematical token-weighted auxiliary
+            loss that augments standard token-level cross-entropy
+            with specialized mathematical supervision, enabling
+            investigation of domain-aware neural machine
+            translation objectives.
+        </li>
+
+        <li><strong>Mathematical Terminology Detection:</strong>
+            Implemented mathematical vocabulary and phrase
+            detection using case-insensitive matching,
+            multiword phrase handling, word-boundary constraints,
+            and character-span extraction.
+        </li>
+
+        <li><strong>Character-to-Token Alignment:</strong>
+            Developed tokenizer-offset-based alignment procedures
+            that convert mathematical terminology spans in
+            English reference translations into token-level
+            supervision masks.
+        </li>
+
+        <li><strong>Boolean Mathematical Token Masking:</strong>
+            Implemented Boolean token masks supporting
+            overlapping terminology matches, multi-token
+            mathematical expressions, valid target-token
+            selection, and exclusion of padded positions.
+        </li>
+
+        <li><strong>Differentiable Token-Level Loss Engineering:</strong>
+            Integrated unreduced token-level cross-entropy,
+            mathematical supervision masks, configurable auxiliary
+            loss coefficients, and valid-token normalization
+            into a differentiable PyTorch training objective.
+        </li>
+
+        <li><strong>Mathematical Loss Sensitivity Analysis:</strong>
+            Investigated five mathematical loss coefficients
+            of 0, 0.10, 0.25, 0.50, and 1.00, analyzing their
+            effects on translation quality, convergence,
+            mathematical vocabulary preservation, and generalization.
+        </li>
+
+        <li><strong>Multi-Objective Optimization Analysis:</strong>
+            Examined trade-offs between general translation
+            accuracy and specialized mathematical supervision,
+            demonstrating that increasing domain-specific loss
+            weighting does not consistently improve all
+            translation metrics.
+        </li>
+
+        <li><strong>Inference-Independent Training Objectives:</strong>
+            Developed auxiliary mathematical supervision that
+            modifies the training objective without introducing
+            additional inference-time model parameters or
+            requiring mathematical labels during generation.
+        </li>
+
+    </ul>
+
+    <!-- =========================================================
+         TRAINING SYSTEMS & GPU COMPUTING
+         ========================================================= -->
+
+    <h4>GPU Training, Optimization & Research Engineering</h4>
+
+    <ul>
+
+        <li><strong>End-to-End Training Pipeline:</strong>
+            Developed reusable Transformer training workflows
+            integrating pretrained model initialization,
+            custom adapter construction, dataset loading,
+            tokenization, forward propagation, loss computation,
+            backpropagation, optimization, validation, and
+            checkpoint serialization.
+        </li>
+
+        <li><strong>Variable-Length Sequence Processing:</strong>
+            Implemented source and target sequence tokenization,
+            dynamic padding, attention masks, target-label
+            masking, and variable-length mathematical passage
+            processing for encoder-decoder training.
+        </li>
+
+        <li><strong>Token-Budget-Based Dynamic Batching:</strong>
+            Developed length-aware batching strategies that
+            group examples according to sequence lengths
+            and configurable token budgets, reducing unnecessary
+            padding and supporting training on variable-length
+            mathematical proofs.
+        </li>
+
+        <li><strong>Custom Dataset & DataLoader Integration:</strong>
+            Implemented reusable PyTorch dataset and collation
+            workflows supporting structured bilingual records,
+            mathematical token masks, configurable batch
+            constraints, and reproducible data loading.
+        </li>
+
+        <li><strong>Selective Gradient-Based Optimization:</strong>
+            Configured AdamW optimization over explicitly
+            selected trainable adapter parameters, supporting
+            learning rate configuration, weight decay,
+            gradient clipping, and frozen-backbone training.
+        </li>
+
+        <li><strong>Adaptive Learning Rate Scheduling:</strong>
+            Implemented validation-driven ReduceLROnPlateau
+            scheduling with configurable reduction factors,
+            patience, improvement thresholds, and minimum
+            learning rates to investigate adaptive
+            optimization strategies.
+        </li>
+
+        <li><strong>Early Stopping & Best-Checkpoint Selection:</strong>
+            Developed validation-based early stopping,
+            improvement tracking, best-model preservation,
+            and experiment-specific stopping criteria
+            to address overfitting in low-resource
+            Transformer adaptation.
+        </li>
+
+        <li><strong>Generalization Monitoring:</strong>
+            Recorded and analyzed epoch-level training and
+            validation losses, identifying divergence between
+            training improvement and validation deterioration
+            to guide regularization and model selection.
+        </li>
+
+        <li><strong>GPU-Accelerated Experimentation:</strong>
+            Developed and executed training workflows across
+            local computing and Google Colab GPU environments,
+            addressing device placement, CUDA memory management,
+            pretrained model loading, and interrupted cloud
+            training sessions.
+        </li>
+
+        <li><strong>Checkpoint Serialization:</strong>
+            Implemented adapter-specific checkpoint storage
+            to preserve learned task-specific parameters
+            independently of the large frozen pretrained backbone.
+        </li>
+
+        <li><strong>Full Training-State Preservation:</strong>
+            Developed resumable training checkpoints containing
+            optimizer state, training progress, epoch information,
+            validation history, and model-selection state to
+            support interrupted experiment recovery.
+        </li>
+
+        <li><strong>Reproducible Random-State Restoration:</strong>
+            Implemented preservation and restoration of Python,
+            NumPy, PyTorch, and CUDA random-number-generator
+            states to improve reproducibility across interrupted
+            training sessions.
+        </li>
+
+        <li><strong>Fault-Tolerant Training Recovery:</strong>
+            Diagnosed and resolved interrupted GPU training,
+            device compatibility issues, CUDA random-state
+            restoration errors, configuration problems, and
+            experiment directory conflicts to maintain
+            long-running research workflows.
+        </li>
+
+        <li><strong>Configuration-Driven Experiment Management:</strong>
+            Developed validated YAML-based experiment configuration
+            workflows supporting reproducible control of model
+            architecture, optimizer settings, regularization,
+            mathematical supervision, dataset loading,
+            and checkpoint output paths.
+        </li>
+
+        <li><strong>Experiment Isolation & Data Protection:</strong>
+            Implemented separate experiment output directories,
+            existing-result checks, resume validation, and
+            structured checkpoint naming to prevent accidental
+            overwriting of completed experiments.
+        </li>
+
+        <li><strong>Automated Training Diagnostics:</strong>
+            Developed smoke tests, training-history serialization,
+            validation monitoring, loss visualization,
+            checkpoint verification, and model-loading diagnostics
+            to validate experiment functionality before
+            computationally expensive training runs.
+        </li>
+
+    </ul>
+
+    <!-- =========================================================
+         SYSTEMATIC EXPERIMENTAL RESEARCH
+         ========================================================= -->
+
+    <h4>Experimental Design, Ablation Studies & Hyperparameter Optimization</h4>
+
+    <ul>
+
+        <li><strong>Pretrained Baseline Establishment:</strong>
+            Evaluated the unadapted T5Gemma 2 checkpoint,
+            identifying severe limitations in specialized
+            Ancient Greek mathematical translation and
+            establishing a quantitative baseline for
+            subsequent domain adaptation experiments.
+        </li>
+
+        <li><strong>Systematic Multi-Round Experimentation:</strong>
+            Designed and conducted 15 main training experiments
+            across six experimental rounds, together with
+            an unadapted pretrained baseline and preliminary
+            benchmark experiments.
+        </li>
+
+        <li><strong>Architectural Ablation:</strong>
+            Compared standard residual adapters, feature-wise
+            gated adapters, and gated adapters with
+            mathematical supervision to examine the individual
+            contributions of architectural changes and
+            domain-specific objectives.
+        </li>
+
+        <li><strong>Adapter Capacity Investigation:</strong>
+            Compared 64-dimensional and 32-dimensional
+            bottleneck configurations to investigate the
+            relationship between trainable model capacity,
+            parameter efficiency, optimization, and
+            validation performance.
+        </li>
+
+        <li><strong>Adaptive Optimization Ablation:</strong>
+            Investigated standard and gated adapter architectures
+            with and without adaptive learning rate scheduling,
+            identifying modest validation-loss improvements
+            while distinguishing observed correlations from
+            demonstrated causal effects.
+        </li>
+
+        <li><strong>Learning Rate Sensitivity:</strong>
+            Investigated learning rates of 0.0001, 0.000075,
+            and 0.00005 across adapter architectures and
+            regularization configurations to assess optimization
+            behavior and convergence.
+        </li>
+
+        <li><strong>Dropout Regularization Analysis:</strong>
+            Compared dropout probabilities of 0.10, 0.15,
+            and 0.20, examining their effects on training
+            convergence, validation loss, and overfitting
+            under limited training data.
+        </li>
+
+        <li><strong>Weight Decay Investigation:</strong>
+            Evaluated AdamW weight decay and its interaction
+            with dropout and mathematical supervision,
+            identifying that stronger regularization does
+            not necessarily produce the best validation result.
+        </li>
+
+        <li><strong>Quantitative Overfitting Analysis:</strong>
+            Measured validation-loss deterioration between
+            training epochs, identifying configurations
+            exhibiting approximately 8.5% to 26.3%
+            validation deterioration from epoch 7 to epoch 11
+            despite continued training.
+        </li>
+
+        <li><strong>Validation-Based Model Selection:</strong>
+            Selected the lowest-loss configuration using
+            a 64-dimensional gated adapter, mathematical
+            loss coefficient of 0.25, and dropout of 0.20,
+            achieving a validation loss of
+            <strong>0.471536 at epoch 7</strong>.
+        </li>
+
+        <li><strong>Multi-Metric Model Selection:</strong>
+            Investigated differences between validation loss,
+            BLEU, chrF, TER, and mathematical coverage,
+            identifying that the lowest-loss model does not
+            necessarily achieve the strongest result on
+            every downstream translation metric.
+        </li>
+
+        <li><strong>Empirical Architecture Assessment:</strong>
+            Demonstrated that increased adapter complexity,
+            stronger mathematical supervision, and additional
+            regularization do not automatically improve
+            generalization, supporting evidence-driven
+            architecture and hyperparameter selection.
+        </li>
+
+        <li><strong>Research Methodology & Experimental Rigor:</strong>
+            Used consistent dataset splits, standardized
+            evaluation configurations, preserved checkpoints,
+            explicit hyperparameter records, and controlled
+            comparisons while documenting limitations involving
+            single-seed experiments and interacting
+            hyperparameter changes.
+        </li>
+
+    </ul>
+
+    <!-- =========================================================
+         INFERENCE & AUTOREGRESSIVE DECODING
+         ========================================================= -->
+
+    <h4>LLM Inference, Autoregressive Generation & Decoding Optimization</h4>
+
+    <ul>
+
+        <li><strong>Autoregressive Sequence Generation:</strong>
+            Investigated encoder-decoder inference workflows
+            that generate English translations token by token
+            conditioned on encoded Ancient Greek source
+            representations and previously generated tokens.
+        </li>
+
+        <li><strong>Greedy & Beam Search Decoding:</strong>
+            Compared greedy decoding and multi-beam search
+            to investigate sequence generation quality,
+            mathematical completeness, repetition, and
+            computational trade-offs.
+        </li>
+
+        <li><strong>Generation Failure-Mode Discovery:</strong>
+            Identified fixed output-length restrictions as
+            a major cause of truncated mathematical proofs,
+            incomplete logical statements, and missing
+            source information.
+        </li>
+
+        <li><strong>Adaptive Generation Budget Engineering:</strong>
+            Developed source-length-dependent output budgets
+            that dynamically adjust the maximum number of
+            generated tokens according to the input sequence
+            length.
+        </li>
+
+        <li><strong>Adaptive Decoding Trade-Off Analysis:</strong>
+            Investigated the effects of expanded generation
+            budgets, identifying trade-offs between translation
+            completeness, excessive output length, unsupported
+            statements, repetitive generation, and inference cost.
+        </li>
+
+        <li><strong>Balanced Adaptive Decoding Algorithm:</strong>
+            Developed a bounded source-dependent generation
+            strategy using minimum and maximum token-budget
+            constraints, a source-length-dependent allowance,
+            and configurable output expansion parameters.
+        </li>
+
+        <li><strong>Repetition-Controlled Generation:</strong>
+            Integrated four-beam search, repetition penalties,
+            no-repeat four-gram constraints, and end-of-sequence
+            termination to improve mathematical translation
+            completeness while controlling repetitive output.
+        </li>
+
+        <li><strong>Inference Diagnostics:</strong>
+            Analyzed generated sequence lengths, output-to-reference
+            length ratios, repeated n-grams, end-of-sequence
+            termination, maximum-length termination, and
+            per-example translation quality.
+        </li>
+
+        <li><strong>Generation Truncation Analysis:</strong>
+            Investigated how increasing output allowances
+            affected premature generation termination,
+            incomplete proofs, translation length distributions,
+            and the balance between under-generation
+            and over-generation.
+        </li>
+
+        <li><strong>Inference Optimization Without Retraining:</strong>
+            Demonstrated substantial translation-quality gains
+            through decoding improvements alone, increasing
+            held-out BLEU from 43.65 to 52.82 and chrF
+            from 57.75 to 71.57 using the same trained
+            gated adapter checkpoint.
+        </li>
+
+        <li><strong>Domain-Specific Generation Improvement:</strong>
+            Increased mathematical terminology coverage from
+            89.20% to 95.73% and mathematical relationship
+            coverage from approximately 82.11% to 92.11%
+            through balanced adaptive decoding.
+        </li>
+
+        <li><strong>Generation Strategy Benchmarking:</strong>
+            Designed reproducible comparisons across fixed,
+            expanded adaptive, and balanced adaptive
+            output-budget strategies, preserving original
+            evaluation results for subsequent analysis.
+        </li>
+
+    </ul>
+
+    <!-- =========================================================
+         EVALUATION & MATHEMATICAL TRANSLATION ANALYSIS
+         ========================================================= -->
+
+    <h4>Machine Translation Benchmarking & Domain-Specific Evaluation</h4>
+
+    <ul>
+
+        <li><strong>Comprehensive NLP Evaluation Framework:</strong>
+            Developed translation evaluation workflows combining
+            BLEU, chrF, Translation Edit Rate, mathematical
+            terminology coverage, mathematical relationship
+            coverage, and qualitative translation analysis.
+        </li>
+
+        <li><strong>Baseline-to-Adapted Model Benchmarking:</strong>
+            Improved held-out BLEU from approximately
+            0.01 for the unadapted pretrained baseline
+            to <strong>52.82</strong> for the adapted
+            gated model with balanced decoding, demonstrating
+            the combined effectiveness of domain adaptation
+            and inference optimization.
+        </li>
+
+        <li><strong>Standardized Validation Evaluation:</strong>
+            Evaluated six selected model configurations on
+            the same 218 validation examples using consistent
+            balanced adaptive decoding parameters to support
+            fair within-model comparisons.
+        </li>
+
+        <li><strong>Held-Out Test Evaluation:</strong>
+            Evaluated translation performance on 256
+            held-out mathematical passages, reporting
+            linguistic similarity, translation edit effort,
+            and specialized mathematical coverage metrics.
+        </li>
+
+        <li><strong>Custom Mathematical Terminology Evaluation:</strong>
+            Developed automated reference-based terminology
+            coverage diagnostics to quantify the preservation
+            of specialized mathematical vocabulary in
+            generated English translations.
+        </li>
+
+        <li><strong>Mathematical Relationship Evaluation:</strong>
+            Developed lexical relationship coverage diagnostics
+            to investigate the preservation of mathematical
+            relational language and complement conventional
+            translation quality metrics.
+        </li>
+
+        <li><strong>Shared Cross-Model Evaluation Infrastructure:</strong>
+            Developed reusable mathematical coverage scripts
+            adopted by project teammates for evaluating
+            additional pretrained Transformer architectures,
+            contributing consistent domain-specific evaluation
+            infrastructure to the collaborative research project.
+        </li>
+
+        <li><strong>Per-Example Evaluation & Error Tracking:</strong>
+            Preserved individual source passages, reference
+            translations, generated outputs, passage identifiers,
+            translation metrics, and decoding diagnostics
+            for reproducible qualitative analysis.
+        </li>
+
+        <li><strong>Resumable Large-Scale Inference:</strong>
+            Implemented incremental JSONL prediction storage
+            and interrupted evaluation recovery to preserve
+            completed generation results and avoid unnecessary
+            repeated inference.
+        </li>
+
+        <li><strong>Mathematical Proof Translation Analysis:</strong>
+            Investigated model behavior on Euclidean
+            definitions, propositions, geometric constructions,
+            numerical relationships, proportional statements,
+            and mathematical proofs.
+        </li>
+
+        <li><strong>Mathematical Hallucination & Error Analysis:</strong>
+            Identified incorrect mathematical relationships,
+            unsupported arithmetic statements, incomplete
+            reasoning, mistranslated terminology, missing
+            conditions, and repetitive language in
+            generated translations.
+        </li>
+
+        <li><strong>Metric Reliability Investigation:</strong>
+            Analyzed discrepancies between automatic translation
+            metrics and mathematical correctness, recognizing
+            that high lexical coverage or reference similarity
+            does not establish logical validity or proof correctness.
+        </li>
+
+        <li><strong>Cross-Architecture Comparative Research:</strong>
+            Collaborated on a study comparing T5Gemma 2,
+            PhilTa, Llama-KriKri-8B, and Qwen3-8B,
+            investigating encoder-decoder and decoder-only
+            architectures, custom adapters, LoRA, QLoRA,
+            full-model fine-tuning, and domain-specific
+            transfer learning.
+        </li>
+
+        <li><strong>Scientific Evaluation Limitations:</strong>
+            Identified the effects of tokenizer differences,
+            model capacity, sequence-length restrictions,
+            dataset filtering, decoding configurations,
+            and evaluation splits on cross-model comparisons.
+        </li>
+
+    </ul>
+
+    <!-- =========================================================
+         MODEL INTERPRETABILITY & SPECTRAL ANALYSIS
+         ========================================================= -->
+
+    <h4>Neural Network Interpretability, Linear Algebra & Spectral Analysis</h4>
+
+    <ul>
+
+        <li><strong>Learned Parameter Extraction:</strong>
+            Developed analytical workflows for extracting
+            trained adapter weights, biases, and learned
+            gate parameters from saved model checkpoints
+            without retraining the underlying Transformer.
+        </li>
+
+        <li><strong>Large-Scale Gate Distribution Analysis:</strong>
+            Examined 92,160 learned gate values across
+            four gated adapter configurations, investigating
+            gate means, distributions, deviations from
+            initialization, feature-wise variability,
+            and gate saturation.
+        </li>
+
+        <li><strong>Layer-Wise Transformer Interpretation:</strong>
+            Analyzed learned gate behavior across all
+            encoder and decoder layers, investigating
+            how task-specific feature modulation varies
+            throughout the pretrained Transformer.
+        </li>
+
+        <li><strong>Encoder-Decoder Modulation Analysis:</strong>
+            Identified consistently greater gate deviation
+            from initialization in decoder adapters,
+            with approximately 24.8% greater average
+            absolute deviation than encoder adapters
+            across selected configurations.
+        </li>
+
+        <li><strong>Gate Saturation Diagnostics:</strong>
+            Evaluated whether learned sigmoid gates approached
+            inactive or fully active states, identifying
+            modest feature-wise adjustments rather than
+            extensive binary-like gate saturation.
+        </li>
+
+        <li><strong>Effective Weight Matrix Analysis:</strong>
+            Investigated how learned gate vectors modify
+            adapter up-projection matrices by constructing
+            gate-adjusted effective weight representations
+            for mathematical comparison with ungated adapters.
+        </li>
+
+        <li><strong>Singular Value Decomposition:</strong>
+            Conducted SVD-based analysis across
+            180 trained adapter layers and 34,560 singular
+            values, comparing the spectral properties
+            of down-projection, up-projection, and
+            gate-adjusted weight matrices.
+        </li>
+
+        <li><strong>Effective Rank & Stable Rank:</strong>
+            Calculated effective rank and stable rank
+            to investigate the distribution of learned
+            transformations across bottleneck dimensions
+            and determine whether adapters rely on
+            a restricted subset of dominant spectral components.
+        </li>
+
+        <li><strong>Matrix Norm & Parameter Magnitude Analysis:</strong>
+            Evaluated Frobenius norms, projection weight
+            magnitudes, effective transformation scales,
+            and gate-induced weight modulation across
+            standard and gated adapter configurations.
+        </li>
+
+        <li><strong>Learned Gate-Weight Correlation:</strong>
+            Investigated relationships between gate magnitudes
+            and corresponding up-projection row norms,
+            identifying strong positive correlations
+            across selected encoder and decoder configurations.
+        </li>
+
+        <li><strong>Feature-Wise Modulation Quantification:</strong>
+            Quantified gate-induced deviations from uniform
+            initialization scaling, identifying approximately
+            1% effective weight modulation across selected
+            gated adapter configurations.
+        </li>
+
+        <li><strong>Spectral Structure Preservation:</strong>
+            Identified that learned gating primarily
+            performs modest feature-wise rescaling rather
+            than substantially altering the effective
+            dimensionality or spectral structure of
+            adapter projection matrices.
+        </li>
+
+        <li><strong>Neural Architecture Expressivity Analysis:</strong>
+            Investigated the mathematical relationship
+            between static feature-wise gates and linear
+            up-projection parameters, distinguishing
+            changes in parameterization and optimization
+            from demonstrated increases in representational
+            capacity.
+        </li>
+
+        <li><strong>Research Visualization:</strong>
+            Developed training and validation loss curves,
+            architectural ablation visualizations,
+            regularization comparisons, learned gate
+            heatmaps, singular value spectra, and
+            parameter efficiency summaries to communicate
+            experimental behavior and research findings.
+        </li>
+
+    </ul>
+
+    <!-- =========================================================
+         SOFTWARE ENGINEERING & REPRODUCIBILITY
+         ========================================================= -->
+
+    <h4>Machine Learning Software Engineering & Research Reproducibility</h4>
+
+    <ul>
+
+        <li><strong>Modular Deep Learning Codebase:</strong>
+            Developed reusable Python modules separating
+            adapter architecture, Transformer integration,
+            dataset processing, mathematical loss computation,
+            training orchestration, evaluation,
+            configuration management, checkpoint serialization,
+            and visualization.
+        </li>
+
+        <li><strong>Neural Network Unit Testing:</strong>
+            Developed tests for adapter input-output shapes,
+            initialization behavior, residual transformations,
+            trainable parameter counts, and gradient
+            propagation through custom neural network modules.
+        </li>
+
+        <li><strong>Mathematical Objective Testing:</strong>
+            Validated terminology detection, token-mask
+            construction, auxiliary loss computation,
+            padding exclusion, and mathematical supervision
+            integration within the training pipeline.
+        </li>
+
+        <li><strong>Training & Evaluation Integration Testing:</strong>
+            Tested experiment configuration loading,
+            tokenizer compatibility, dataset construction,
+            training orchestration, evaluation workflows,
+            checkpoint restoration, and interrupted
+            training recovery.
+        </li>
+
+        <li><strong>Command-Line Research Workflows:</strong>
+            Developed configurable command-line execution
+            interfaces supporting experiment selection,
+            YAML-based hyperparameters, smoke testing,
+            training resumption, dataset selection,
+            decoding settings, and evaluation output management.
+        </li>
+
+        <li><strong>Jupyter & Cloud-Based Experimentation:</strong>
+            Developed reusable Jupyter notebooks and Google
+            Colab workflows for model initialization,
+            GPU training, experiment recovery,
+            checkpoint evaluation, quantitative analysis,
+            and research visualization.
+        </li>
+
+        <li><strong>Experiment Artifact Preservation:</strong>
+            Preserved trained adapter checkpoints,
+            training histories, evaluation predictions,
+            metric summaries, model configurations,
+            experimental figures, and analysis notebooks
+            to support reproducible research and subsequent
+            model investigation.
+        </li>
+
+        <li><strong>Version Control & Collaborative Development:</strong>
+            Maintained research code, notebooks, experiment
+            configurations, and technical documentation
+            through Git and Georgia Tech GitHub,
+            supporting collaborative model development
+            and shared experimental resources.
+        </li>
+
+        <li><strong>Technical Research Documentation:</strong>
+            Developed comprehensive repository documentation
+            describing architecture, mathematical objectives,
+            training procedures, experimental configurations,
+            evaluation metrics, parameter efficiency,
+            model interpretation, and reproducibility.
+        </li>
+
+    </ul>
+
+    <!-- =========================================================
+         RESEARCH COMMUNICATION & INTERDISCIPLINARY IMPACT
+         ========================================================= -->
+
+    <h4>Research Leadership, Technical Communication & Interdisciplinary AI</h4>
+
+    <ul>
+
+        <li><strong>Research Methodology Development:</strong>
+            Contributed to project formulation, research
+            motivation, dataset selection, experimental
+            planning, pretrained model investigation,
+            evaluation methodology, and identification
+            of technical research challenges.
+        </li>
+
+        <li><strong>Collaborative Research Infrastructure:</strong>
+            Provided the shared bilingual dataset and
+            mathematical coverage evaluation tools used
+            by teammates to investigate additional
+            Transformer architectures, contributing
+            foundational data and evaluation infrastructure
+            to the team project.
+        </li>
+
+        <li><strong>Scientific Research Writing:</strong>
+            Authored substantial portions of the collaborative
+            research report, including the research motivation,
+            dataset methodology, neural network architectures,
+            mathematical objectives, training strategies,
+            experimental findings, model interpretation,
+            limitations, and future research directions.
+        </li>
+
+        <li><strong>Supplementary Research Analysis:</strong>
+            Developed detailed supplementary experimental
+            analyses covering all 15 training configurations,
+            architectural ablation, mathematical loss sensitivity,
+            regularization, overfitting, parameter efficiency,
+            learned gates, spectral analysis, and qualitative
+            translation comparisons.
+        </li>
+
+        <li><strong>Scientific Communication & Visualization:</strong>
+            Communicated complex Transformer architectures,
+            mathematical training objectives, quantitative
+            results, and neural network behavior through
+            technical diagrams, mathematical equations,
+            research tables, experimental plots,
+            and presentation materials.
+        </li>
+
+        <li><strong>Research Ethics & Responsible AI:</strong>
+            Recognized the limitations of machine-generated
+            mathematical translations, including the potential
+            for incorrect proofs and unsupported reasoning,
+            and documented the need for expert scholarly
+            verification rather than treating model outputs
+            as authoritative translations.
+        </li>
+
+        <li><strong>Future Research Formulation:</strong>
+            Identified future research directions involving
+            larger domain-specific corpora, morphology-aware
+            tokenization, input-dependent gating,
+            mathematical structure-aware loss functions,
+            constrained decoding, symbolic verification,
+            and expert evaluation.
+        </li>
+
+        <li><strong>Interdisciplinary Research Expertise:</strong>
+            Combined undergraduate Classical Studies expertise
+            in Ancient Greek and Latin from the University
+            of California, Irvine, with graduate Computer
+            Science and Deep Learning research at Georgia Tech,
+            applying modern AI techniques to historically
+            significant mathematical and scientific texts.
+        </li>
+
+        <li><strong>Open Research Contribution:</strong>
+            Established a publicly accessible specialized
+            Ancient Greek mathematical translation dataset,
+            providing a foundation for subsequent research
+            in computational humanities, domain-specific LLM
+            adaptation, low-resource NLP, and mathematical
+            language processing.
+        </li>
+
+    </ul>
+
+</div>
+
+
+
+
+
+           
+
+
+
             <!-- =========================================================
                  PROJECT: Generative AI — VAE, GAN, DDPM
                  ========================================================= -->
